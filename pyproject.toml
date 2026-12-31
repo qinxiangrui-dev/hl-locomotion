@@ -1,0 +1,14 @@
+[project]
+name = "hl-locomotion"
+version = "0.1.0"
+description = "Heuristic gait search and evaluation for Gymnasium Ant-v5"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "gymnasium[mujoco]>=1.2,<2",
+    "mujoco>=3.3,<4",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+video = ["moviepy>=2,<3"]

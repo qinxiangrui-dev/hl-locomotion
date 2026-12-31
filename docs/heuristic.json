@@ -1,0 +1,450 @@
+{
+  "env_id": "Ant-v5",
+  "max_episode_steps": 1000,
+  "versions": {
+    "python": "3.12.16",
+    "gymnasium": "1.4.0",
+    "mujoco": "3.17.0",
+    "numpy": "2.6.0"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "change": "Diagonal trot with joint damping and yaw steering",
+      "candidate_count": 64,
+      "development_mean": 2112.6944489878338,
+      "official": {
+        "parameters": {
+          "period": 10,
+          "drive": 0.3437285867086999,
+          "lift": 0.14435810076746697,
+          "lag": -0.7128275024185793,
+          "spread": 0.19625125417447167,
+          "extension": 0.753426445213915,
+          "stiffness": 0.5071791946560609,
+          "damping": 0.09169118112364692,
+          "steering": 0.15700374017523544
+        },
+        "mean_episode_return": 2114.465984470631,
+        "environment_steps": 5000,
+        "episodes": [
+          {
+            "seed": 0,
+            "episode_return": 2113.571674731897,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 1000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1,
+            "episode_return": 2119.2723835918946,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 2000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 2,
+            "episode_return": 2102.1493696382845,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 3000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 3,
+            "episode_return": 2108.672076371242,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 4000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 4,
+            "episode_return": 2128.6644180198386,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 5000,
+            "terminated": false,
+            "truncated": true
+          }
+        ]
+      },
+      "environment_steps": 317118,
+      "cumulative_environment_steps": 317118,
+      "validation": {
+        "parameters": {
+          "period": 10,
+          "drive": 0.3437285867086999,
+          "lift": 0.14435810076746697,
+          "lag": -0.7128275024185793,
+          "spread": 0.19625125417447167,
+          "extension": 0.753426445213915,
+          "stiffness": 0.5071791946560609,
+          "damping": 0.09169118112364692,
+          "steering": 0.15700374017523544,
+          "harmonic_cos": 0.0,
+          "harmonic_sin": 0.0
+        },
+        "mean_episode_return": 2108.062727496401,
+        "environment_steps": 5000,
+        "episodes": [
+          {
+            "seed": 1000,
+            "episode_return": 2096.076677888578,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 1000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1001,
+            "episode_return": 2116.9160209633174,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 2000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1002,
+            "episode_return": 2101.8417962615395,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 3000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1003,
+            "episode_return": 2117.485881927804,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 4000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1004,
+            "episode_return": 2107.993260440765,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 5000,
+            "terminated": false,
+            "truncated": true
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "change": "Scale drive with cadence and delay ankle extension",
+      "candidate_count": 129,
+      "development_mean": 2552.706921593147,
+      "official": {
+        "parameters": {
+          "period": 12,
+          "drive": 0.2982297011281405,
+          "lift": 0.1166921443110275,
+          "lag": -1.0406238071758591,
+          "spread": 0.1269408660926452,
+          "extension": 0.6467917555517819,
+          "stiffness": 0.8083701088479326,
+          "damping": 0.07188129307787437,
+          "steering": 0.13900002656079474
+        },
+        "mean_episode_return": 2552.7299588511974,
+        "environment_steps": 5000,
+        "episodes": [
+          {
+            "seed": 0,
+            "episode_return": 2564.768378673397,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 1000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1,
+            "episode_return": 2539.390890584612,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 2000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 2,
+            "episode_return": 2544.2915332089997,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 3000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 3,
+            "episode_return": 2551.9743923048068,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 4000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 4,
+            "episode_return": 2563.224599484172,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 5000,
+            "terminated": false,
+            "truncated": true
+          }
+        ]
+      },
+      "environment_steps": 617716,
+      "cumulative_environment_steps": 934834,
+      "validation": {
+        "parameters": {
+          "period": 12,
+          "drive": 0.2982297011281405,
+          "lift": 0.1166921443110275,
+          "lag": -1.0406238071758591,
+          "spread": 0.1269408660926452,
+          "extension": 0.6467917555517819,
+          "stiffness": 0.8083701088479326,
+          "damping": 0.07188129307787437,
+          "steering": 0.13900002656079474,
+          "harmonic_cos": 0.0,
+          "harmonic_sin": 0.0
+        },
+        "mean_episode_return": 2550.694126196611,
+        "environment_steps": 5000,
+        "episodes": [
+          {
+            "seed": 1000,
+            "episode_return": 2531.9971608653723,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 1000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1001,
+            "episode_return": 2542.9884164215514,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 2000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1002,
+            "episode_return": 2558.876027158225,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 3000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1003,
+            "episode_return": 2562.5305265590355,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 4000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1004,
+            "episode_return": 2557.0784999788702,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 5000,
+            "terminated": false,
+            "truncated": true
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "change": "Refine stride and add a second hip harmonic",
+      "candidate_count": 241,
+      "development_mean": 2938.3723737204987,
+      "official": {
+        "parameters": {
+          "period": 11,
+          "drive": 0.2866007861734071,
+          "lift": 0.0625297868301953,
+          "lag": -0.9339507092368319,
+          "spread": 0.18043094784002492,
+          "extension": 0.6265353002565917,
+          "stiffness": 0.8153754905838391,
+          "damping": 0.06177602482966445,
+          "steering": 0.11803321242898666,
+          "harmonic_cos": -0.16531698250705545,
+          "harmonic_sin": -0.06389743350752443
+        },
+        "mean_episode_return": 2946.37211829971,
+        "environment_steps": 5000,
+        "episodes": [
+          {
+            "seed": 0,
+            "episode_return": 2970.9912207964207,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 1000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1,
+            "episode_return": 2954.544543695653,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 2000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 2,
+            "episode_return": 2927.4797340414448,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 3000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 3,
+            "episode_return": 2908.8252430701586,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 4000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 4,
+            "episode_return": 2970.0198498948744,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 5000,
+            "terminated": false,
+            "truncated": true
+          }
+        ]
+      },
+      "environment_steps": 1203294,
+      "cumulative_environment_steps": 2138128,
+      "validation": {
+        "parameters": {
+          "period": 11,
+          "drive": 0.2866007861734071,
+          "lift": 0.0625297868301953,
+          "lag": -0.9339507092368319,
+          "spread": 0.18043094784002492,
+          "extension": 0.6265353002565917,
+          "stiffness": 0.8153754905838391,
+          "damping": 0.06177602482966445,
+          "steering": 0.11803321242898666,
+          "harmonic_cos": -0.16531698250705545,
+          "harmonic_sin": -0.06389743350752443
+        },
+        "mean_episode_return": 2942.0143157833504,
+        "environment_steps": 5000,
+        "episodes": [
+          {
+            "seed": 1000,
+            "episode_return": 2923.2850935273823,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 1000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1001,
+            "episode_return": 2942.012181406193,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 2000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1002,
+            "episode_return": 2992.9424191736834,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 3000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1003,
+            "episode_return": 2917.2969960798255,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 4000,
+            "terminated": false,
+            "truncated": true
+          },
+          {
+            "seed": 1004,
+            "episode_return": 2934.5348887296686,
+            "environment_steps": 1000,
+            "cumulative_environment_steps": 5000,
+            "terminated": false,
+            "truncated": true
+          }
+        ]
+      }
+    }
+  ],
+  "selection_metric": "validation mean_episode_return",
+  "best_round": 3,
+  "holdout": {
+    "parameters": {
+      "period": 11,
+      "drive": 0.2866007861734071,
+      "lift": 0.0625297868301953,
+      "lag": -0.9339507092368319,
+      "spread": 0.18043094784002492,
+      "extension": 0.6265353002565917,
+      "stiffness": 0.8153754905838391,
+      "damping": 0.06177602482966445,
+      "steering": 0.11803321242898666,
+      "harmonic_cos": -0.16531698250705545,
+      "harmonic_sin": -0.06389743350752443
+    },
+    "mean_episode_return": 2916.5809279974255,
+    "environment_steps": 5000,
+    "episodes": [
+      {
+        "seed": 2000,
+        "episode_return": 2910.7673518003785,
+        "environment_steps": 1000,
+        "cumulative_environment_steps": 1000,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "seed": 2001,
+        "episode_return": 2862.3543062655513,
+        "environment_steps": 1000,
+        "cumulative_environment_steps": 2000,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "seed": 2002,
+        "episode_return": 2951.0557513811755,
+        "environment_steps": 1000,
+        "cumulative_environment_steps": 3000,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "seed": 2003,
+        "episode_return": 2936.592145140826,
+        "environment_steps": 1000,
+        "cumulative_environment_steps": 4000,
+        "terminated": false,
+        "truncated": true
+      },
+      {
+        "seed": 2004,
+        "episode_return": 2922.135085399196,
+        "environment_steps": 1000,
+        "cumulative_environment_steps": 5000,
+        "terminated": false,
+        "truncated": true
+      }
+    ]
+  },
+  "search_and_official_steps": 2138128,
+  "validation_steps": 15000,
+  "total_environment_steps": 2158128
+}

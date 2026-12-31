@@ -1,0 +1,126 @@
+{
+  "config": {
+    "env_id": "Ant-v5",
+    "episodes_per_policy": 5,
+    "episode_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "max_episode_steps": 1000,
+    "render_mode": null,
+    "policy_parameters": {
+      "zero": {
+        "action_value": 0.0
+      },
+      "sine": {
+        "amplitude": 0.3,
+        "period_steps": 20,
+        "phase": "Evenly spaced in [0, 2*pi) in actuator order"
+      }
+    },
+    "versions": {
+      "python": "3.12.16",
+      "gymnasium": "1.4.0",
+      "mujoco": "3.17.0",
+      "numpy": "2.6.0"
+    }
+  },
+  "policies": {
+    "zero": {
+      "mean_episode_return": 994.0889531771173,
+      "total_environment_steps": 5000,
+      "episodes": [
+        {
+          "seed": 0,
+          "episode_return": 997.7340640672633,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 1000,
+          "terminated": false,
+          "truncated": true
+        },
+        {
+          "seed": 1,
+          "episode_return": 988.9033960591107,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 2000,
+          "terminated": false,
+          "truncated": true
+        },
+        {
+          "seed": 2,
+          "episode_return": 994.0082070246176,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 3000,
+          "terminated": false,
+          "truncated": true
+        },
+        {
+          "seed": 3,
+          "episode_return": 997.6071320700748,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 4000,
+          "terminated": false,
+          "truncated": true
+        },
+        {
+          "seed": 4,
+          "episode_return": 992.19196666452,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 5000,
+          "terminated": false,
+          "truncated": true
+        }
+      ]
+    },
+    "sine": {
+      "mean_episode_return": 822.7608177165249,
+      "total_environment_steps": 5000,
+      "episodes": [
+        {
+          "seed": 0,
+          "episode_return": 838.5509428793862,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 1000,
+          "terminated": false,
+          "truncated": true
+        },
+        {
+          "seed": 1,
+          "episode_return": 885.9570447159243,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 2000,
+          "terminated": false,
+          "truncated": true
+        },
+        {
+          "seed": 2,
+          "episode_return": 849.5023228967194,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 3000,
+          "terminated": false,
+          "truncated": true
+        },
+        {
+          "seed": 3,
+          "episode_return": 792.6200235929922,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 4000,
+          "terminated": false,
+          "truncated": true
+        },
+        {
+          "seed": 4,
+          "episode_return": 747.1737544976024,
+          "environment_steps": 1000,
+          "cumulative_environment_steps": 5000,
+          "terminated": false,
+          "truncated": true
+        }
+      ]
+    }
+  },
+  "total_environment_steps": 10000
+}
