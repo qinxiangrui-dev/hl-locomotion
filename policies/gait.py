@@ -9,6 +9,8 @@ import numpy as np
 from gymnasium.spaces import Box
 
 BEST_PATH = Path(__file__).with_name("best_gait.json")
+# Observation leg index, lateral sign and fore/aft sign, in actuator order.
+MOTOR_LEGS = ((3, -1, 1), (0, 1, 1), (1, 1, -1), (2, -1, -1))
 
 
 @dataclass(frozen=True)
@@ -44,10 +46,7 @@ class TrotPolicy:
         shaping = g.harmonic_cos * math.cos(2 * phase) + g.harmonic_sin * math.sin(2 * phase)
         action = np.empty(8, dtype=self.space.dtype)
         # Observation order 1,2,3,4. Motor order 4,1,2,3.
-        # Each tuple gives the leg index, lateral sign and fore/aft sign.
-        for motor, (leg, side, front) in enumerate(
-            ((3, -1, 1), (0, 1, 1), (1, 1, -1), (2, -1, -1))
-        ):
+        for motor, (leg, side, front) in enumerate(MOTOR_LEGS):
             diagonal = side * front
             hip = 5 + 2 * leg
             ankle = hip + 1
@@ -65,5 +64,9 @@ class TrotPolicy:
         return np.clip(action, self.space.low, self.space.high)
 
 
+def load_gait() -> Gait:
+    return Gait(**json.loads(BEST_PATH.read_text()))
+
+
 def best_policy(action_space: Box) -> TrotPolicy:
-    return TrotPolicy(action_space, Gait(**json.loads(BEST_PATH.read_text())))
+    return TrotPolicy(action_space, load_gait())

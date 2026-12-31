@@ -6,9 +6,10 @@ import numpy as np
 from gymnasium.wrappers import RecordVideo
 
 from policies import POLICIES
-from policies.gait import best_policy
+from policies.adaptive import round4_policy
+from policies.gait import best_policy as round3_policy
 
-DEMO_POLICIES = {**POLICIES, "best": best_policy}
+DEMO_POLICIES = {**POLICIES, "r3": round3_policy, "best": round4_policy}
 
 
 def parse_args() -> argparse.Namespace:
@@ -30,7 +31,7 @@ def main() -> None:
     env = gym.make(
         "Ant-v5",
         render_mode="rgb_array" if args.video_dir else None,
-        camera_name="track" if args.video_dir and args.action == "best" else None,
+        camera_name="track" if args.video_dir and args.action in ("r3", "best") else None,
     )
     try:
         if args.video_dir:
