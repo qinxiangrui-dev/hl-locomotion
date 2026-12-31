@@ -1,4 +1,5 @@
 import argparse
+from functools import partial
 from pathlib import Path
 
 import gymnasium as gym
@@ -7,9 +8,20 @@ from gymnasium.wrappers import RecordVideo
 
 from policies import POLICIES
 from policies.adaptive import round4_policy
+from policies.coordinated import refined_policy
 from policies.gait import best_policy as round3_policy
+from policies.stride import round5_policy
 
-DEMO_POLICIES = {**POLICIES, "r3": round3_policy, "best": round4_policy}
+GAITS = {
+    "r3": round3_policy,
+    "r4": round4_policy,
+    "r5": round5_policy,
+    "r6": partial(refined_policy, number=6),
+    "r7": partial(refined_policy, number=7),
+    "r8": partial(refined_policy, number=8),
+    "best": refined_policy,
+}
+DEMO_POLICIES = {**POLICIES, **GAITS}
 
 
 def parse_args() -> argparse.Namespace:
@@ -31,7 +43,7 @@ def main() -> None:
     env = gym.make(
         "Ant-v5",
         render_mode="rgb_array" if args.video_dir else None,
-        camera_name="track" if args.video_dir and args.action in ("r3", "best") else None,
+        camera_name="track" if args.video_dir and args.action in GAITS else None,
     )
     try:
         if args.video_dir:

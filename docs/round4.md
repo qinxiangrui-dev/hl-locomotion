@@ -51,4 +51,4 @@
 
 在干净的工作目录运行 `uv run --locked round4.py`，完整复现最多需另行投入 100,000 步。脚本按固定顺序运行开发对照及已冻结策略的评测，结果写入 `results/round4/report.json`，相同配置已有记录时直接读取。每组的本地 `.npz` 保存动作前的观测和对应动作，用于离线检查。JSON 中 `mean_observed_vx` 是这些观测的速度均值，评分直接采用环境返回的奖励。
 
-单局演示用 `uv run --locked ant_demo.py --action best --steps 1000`，改为 `--action r3` 可运行第 3 轮对照。每次实际演示会额外消耗环境步数。
+单局演示用 `uv run --locked ant_demo.py --action r4 --steps 1000`，改为 `--action r3` 可运行第 3 轮对照。每次实际演示会额外消耗环境步数。

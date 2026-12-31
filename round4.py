@@ -28,9 +28,9 @@ def trial(name, **changes):
     return run(name, lambda space: AdaptiveTrot(space, gait, corrections), DEV, changes)
 
 
-def run(name, policy_factory, seeds, parameters):
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    path = OUTPUT / "report.json"
+def run(name, policy_factory, seeds, parameters, *, output=OUTPUT):
+    output.mkdir(parents=True, exist_ok=True)
+    path = output / "report.json"
     if path.exists():
         report = json.loads(path.read_text())
     else:
@@ -89,7 +89,7 @@ def run(name, policy_factory, seeds, parameters):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     temporary.replace(path)
-    np.savez_compressed(OUTPUT / f"{name}.npz", obs=obs, act=act)
+    np.savez_compressed(output / f"{name}.npz", obs=obs, act=act)
     print(
         name, round(result["mean_episode_return"], 2), report["total_environment_steps"],
         [round(ep.episode_return) for ep in episodes], flush=True,
